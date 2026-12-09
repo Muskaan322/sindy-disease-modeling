@@ -1,0 +1,50 @@
+TRUE model:
+  (s)' = -0.3 s i
+  (i)' =  0.3 s i - 0.1 i
+
+===== Noise = 0% =====
+  (s)' = -0.3000 s i
+  (i)' = -0.1000 i +  0.3000 s i
+  correct terms found: YES
+  beta from (s)' = 0.3000  (true 0.3, error 0.00%)
+  beta from (i)' = 0.3000  (true 0.3, error 0.00%)
+  gamma          = 0.1000  (true 0.1, error 0.00%)
+  R0 = beta_i/gamma = 3.000  (true 3.0)
+
+===== Noise = 1% =====
+  (s)' = -0.2997 s i
+  (i)' = -0.1000 i +  0.3001 s i
+  correct terms found: YES
+  beta from (s)' = 0.2997  (true 0.3, error 0.11%)
+  beta from (i)' = 0.3001  (true 0.3, error 0.04%)
+  gamma          = 0.1000  (true 0.1, error 0.03%)
+  R0 = beta_i/gamma = 3.000  (true 3.0)
+
+===== Noise = 5% =====
+  (s)' = -0.2996 s i
+  (i)' = -0.0995 i +  0.2953 s i
+  correct terms found: YES
+  beta from (s)' = 0.2996  (true 0.3, error 0.15%)
+  beta from (i)' = 0.2953  (true 0.3, error 1.57%)
+  gamma          = 0.0995  (true 0.1, error 0.53%)
+  R0 = beta_i/gamma = 2.969  (true 3.0)
+
+===== Noise = 10% =====
+  (s)' = -0.3047 s i
+  (i)' = -0.0823 i +  0.2518 s i
+  correct terms found: YES
+  beta from (s)' = 0.3047  (true 0.3, error 1.56%)
+  beta from (i)' = 0.2518  (true 0.3, error 16.05%)
+  gamma          = 0.0823  (true 0.1, error 17.66%)
+  R0 = beta_i/gamma = 3.058  (true 3.0)
+
+===== Noise = 20% =====
+  (s)' =  0.1068 s + -0.2024 i + -0.1577 s^2 +  0.2359 i^2
+  (i)' = -0.0782 i +  0.2365 s i
+  correct terms found: NO
+  beta from (s)' = -0.0000  (true 0.3, error 100.00%)
+  beta from (i)' = 0.2365  (true 0.3, error 21.18%)
+  gamma          = 0.0782  (true 0.1, error 21.85%)
+  R0 = beta_i/gamma = 3.026  (true 3.0)
+  simulation: found model BLOWS UP (unstable)
+

@@ -1,0 +1,44 @@
+==============================================================
+INFLUENZA, BOARDING SCHOOL 1978: SINDy ANALYSIS
+==============================================================
+Boys: 763,  days: 14,  peak in bed: 298 on day 5
+Library (using in-bed data only): i, i^2, i*j
+
+DERIVATIVE FORM
+  (i)' = +1.2742 i  -1.8414 i^2  -0.7367 i*j
+  beta  = -b    = 1.841 per day
+  gamma = c / b = 0.400 per day  ->  average time in bed 2.5 days
+  R0    = beta / gamma = 4.60
+  check: a = 1.274,  beta - gamma = 1.441  (should be equal)
+
+INTEGRAL FORM
+  (i)' = +1.3478 i  -1.7312 i^2  -0.8461 i*j
+  beta  = -b    = 1.731 per day
+  gamma = c / b = 0.489 per day  ->  average time in bed 2.0 days
+  R0    = beta / gamma = 3.54
+  check: a = 1.348,  beta - gamma = 1.243  (should be equal)
+
+FINAL MODEL (integral form)
+  beta = 1.731,  gamma = 0.489,  R0 = 3.54
+  Average error in bed: 16.4 boys per day
+  Peak in bed: model 276 on day 5.3,  data 298 on day 5
+  Boys who got sick in total (model): 733 of 763
+
+TABLE FOR HAND CALCULATION
+  J: trapezoid rule, J(t) = J(t-1) + (I(t-1) + I(t)) / 2
+  dI/dt: (I tomorrow - I yesterday) / 2
+ day  I (in bed)  J = running total of I  dI/dt
+   0           3                     0.0    5.0
+   1           8                     5.5   11.5
+   2          26                    22.5   34.0
+   3          76                    73.5   99.5
+   4         225                   224.0  111.0
+   5         298                   485.5   16.5
+   6         258                   763.5  -32.5
+   7         233                  1009.0  -34.5
+   8         189                  1220.0  -52.5
+   9         128                  1378.5  -60.5
+  10          68                  1476.5  -49.5
+  11          29                  1525.0  -27.0
+  12          14                  1546.5  -12.5
+  13           4                  1555.5  -10.0

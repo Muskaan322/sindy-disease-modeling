@@ -1,0 +1,41 @@
+============================================================
+ITALY COVID-19, FIRST WAVE: SINDy ANALYSIS
+============================================================
+Days used: 128  (2020-02-24 to 2020-06-30)
+Peak currently sick: 107,640 on 2020-04-20
+Lowest s (healthy fraction): 0.99599
+
+STEP 2: THE TRAP
+  s stays between 0.9960 and 1.0000, so s*i ~ i.
+  Correlation between the columns 's*i' and 'i': 0.99999904
+  Naive fit di/dt = beta*s*i - gamma*i using only the I data gives:
+    beta = 36.59,  gamma = 36.48   <- huge, meaningless numbers
+  Conclusion: beta and gamma CANNOT be separated from I data alone (not identifiable).
+
+STEP 3 + 4: SINDy WITH A SMALL LIBRARY, BEFORE vs AFTER LOCKDOWN
+
+  Period: before lockdown effect (26 Feb - 15 Mar), 19 days
+    (i)' =  0.1535 i
+    (r)' =  0.0360 i
+    growth k  = +0.1535 per day  (doubling time 4.5 days)
+    gamma     = 0.0360 per day
+    beta      = 0.1896 per day
+    average R = 5.26
+    R was falling during this period: 6.4 (2 Mar) -> 5.2 (9 Mar) -> 4.3 (15 Mar)
+
+  Period: after lockdown (1 Apr - 30 Jun), 91 days
+    (i)' = -0.0061 i
+    (r)' =  0.0302 i
+    growth k  = -0.0061 per day  (halving time 114.4 days)
+    gamma     = 0.0302 per day   90% range [0.0273, 0.0344]
+    beta      = 0.0242 per day   90% range [0.0169, 0.0286]
+    R = beta/gamma = 0.80          90% range [0.49, 1.02]
+
+STEP 5: SLIDING 14-DAY WINDOW
+  beta at start: 0.236/day,  at end: 0.011/day
+  R first drops below 1 around: 2020-04-22
+
+STEP 6: FORECAST TEST (fit on 17-30 April, predict May-June)
+  Rates from training window: k = +0.0000/day, gamma = 0.0260/day, R = 1.00
+  Average error in currently sick: 190.6%
+  On 30 June: predicted 105,100, real 15,825
