@@ -1,0 +1,18 @@
+===== Noise eta = 0.01 =====
+  (x)' = -9.9999 x +  9.9999 y
+  (y)' =  28.0009 x + -1.0004 y + -1.0000 x z
+  (z)' = -2.6667 z +  1.0000 x y
+  wrong terms (missing or extra): 0
+  largest coefficient error: 0.0354 %
+
+===== Noise eta = 10.0 =====
+  (x)' = -9.9950 x +  9.9967 y
+  (y)' =  28.0046 x + -1.0047 y + -1.0000 x z
+  (z)' =  0.0332 1 + -2.6689 z +  1.0002 x y
+  wrong terms (missing or extra): 1
+  largest coefficient error: 0.4714 %
+
+TRUE equations:
+  (x)' = -10.0 x + 10.0 y
+  (y)' = 28.0 x - 1 y - 1 x z
+  (z)' = -2.6667 z + 1 x y

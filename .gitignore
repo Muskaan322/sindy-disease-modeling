@@ -1,0 +1,10 @@
+# Python environment and downloaded library (rebuild with requirements.txt)
+venv/
+pysindy-official/
+__pycache__/
+
+# Papers: copyrighted PDFs, linked in README instead
+0_papers/
+
+# Private meeting notes
+NOTES.md
