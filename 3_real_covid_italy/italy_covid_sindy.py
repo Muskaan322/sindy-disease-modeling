@@ -94,7 +94,7 @@ log(f"  Correlation between the columns 's*i' and 'i': {corr:.8f}")
 naive = np.linalg.lstsq(np.column_stack([df["s"] * df["i"], df["i"]]), df["di"], rcond=None)[0]
 log("  Naive fit di/dt = beta*s*i - gamma*i using only the I data gives:")
 log(f"    beta = {naive[0]:.2f},  gamma = {-naive[1]:.2f}   <- huge, meaningless numbers")
-log("  Conclusion: beta and gamma CANNOT be separated from I data alone (not identifiable).")
+log("  Conclusion: beta and gamma are not PRACTICALLY identifiable from I data alone (see part 5).")
 
 
 # 3. The fix: SINDy on (i, r) with a small library

@@ -1,0 +1,38 @@
+======================================================================
+STRUCTURAL vs PRACTICAL IDENTIFIABILITY OF THE SIR MODEL
+======================================================================
+
+STEP 1: STRUCTURAL, i IS MEASURED (y = i)
+  Equation without s:  beta*gamma*y**3 + beta*y**2*y' + y*y'' - y'**2 = 0
+  Its coefficients:    beta  and  beta*gamma
+  The first gives beta, the second / the first gives gamma: one answer each -> STRUCTURALLY IDENTIFIABLE
+
+STEP 2: STRUCTURAL, MISSED CASES (y = k*i, k and the starting values unknown)
+  Its coefficients:    beta/k  and  beta*gamma/k
+  The second / the first still gives gamma, but only the ratio beta/k is known -> beta is NOT IDENTIFIABLE
+  Check: beta = 0.3 with k = 0.5, and beta = 0.6 with k = 1 and half the starting s and i,
+  give the same measured curve (largest difference 2e-09 of the peak).
+
+STEP 3: PRACTICAL, SIMULATED DATA (true beta = 0.3, gamma = 0.1, noise 1% of the peak)
+  Peak on day 27. Ranges are 95% profile likelihood ranges.
+  first  10 days: beta [0.159, 1.241]  gamma [no lower limit, 0.897]  beta - gamma [0.171, 0.335]
+  first  20 days: beta [0.217, 0.302]  gamma [0.041, 0.099]  beta - gamma [0.178, 0.200]
+  first  30 days: beta [0.298, 0.312]  gamma [0.099, 0.104]  beta - gamma [0.199, 0.207]
+  first 160 days: beta [0.297, 0.301]  gamma [0.099, 0.100]  beta - gamma [0.198, 0.201]
+
+STEP 4: PRACTICAL, FLU 1978 (boys in bed; peak on day 5, the 6th data point)
+  first  5 days: beta = 1.29 [1.143, 2.678]  gamma = 0.00 [no lower limit, 0.805]  error 2 boys/day
+  first  6 days: beta = 2.21 [1.756, 2.668]  gamma = 0.57 [0.429, 0.696]  error 4 boys/day
+  first  7 days: beta = 2.12 [1.923, 2.325]  gamma = 0.54 [0.499, 0.588]  error 4 boys/day
+  first 14 days: beta = 1.79 [1.578, 2.033]  gamma = 0.46 [0.418, 0.499]  error 16 boys/day
+  All 14 days: R0 = 3.92  (SINDy in part 4: 3.54, published: 3.89)
+
+STEP 5: ITALY COVID-19, CASES ONLY (26 Feb - 15 Mar 2020)
+  Best fit: beta = 9.32, gamma = 9.07  <- not realistic (gamma from recovery data: 0.036)
+  Only the difference is sensible: beta - gamma = 0.246 per day
+  Growth slowed from 0.263 to 0.180 per day while s stayed above 99.9%.
+  A fixed-rate SIR model can only slow down by using up s, so it needs a huge beta.
+  With gamma = 0.036 from the recovery data: beta = 0.247
+  (typical error 14% instead of 9%: the fit is worse, the rates are realistic)
+  Two problems together: s hardly changes (practical identifiability), and the real
+  rates were changing (the model is too simple).

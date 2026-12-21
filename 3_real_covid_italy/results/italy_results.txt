@@ -10,7 +10,7 @@ STEP 2: THE TRAP
   Correlation between the columns 's*i' and 'i': 0.99999904
   Naive fit di/dt = beta*s*i - gamma*i using only the I data gives:
     beta = 36.59,  gamma = 36.48   <- huge, meaningless numbers
-  Conclusion: beta and gamma CANNOT be separated from I data alone (not identifiable).
+  Conclusion: beta and gamma are not PRACTICALLY identifiable from I data alone (see part 5).
 
 STEP 3 + 4: SINDy WITH A SMALL LIBRARY, BEFORE vs AFTER LOCKDOWN
 
